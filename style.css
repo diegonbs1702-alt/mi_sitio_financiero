@@ -1,0 +1,241 @@
+/* style.css */
+:root {
+    --primary-color: #1A365D; /* Azul oscuro sobrio */
+    --secondary-color: #2B6CB0; /* Azul profesional */
+    --text-color: #333333;
+    --bg-color: #F7FAFC; /* Fondo claro y limpio */
+    --white: #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* Header & Navegación usando Flexbox */
+header {
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 1rem 5%;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #CBD5E0;
+}
+
+/* Estructura Principal */
+main section {
+    padding: 4rem 5%;
+}
+
+#inicio {
+    /* Redujimos el gradiente a un sutil 15% de opacidad (0.15) solo para unificar tonos, 
+       permitiendo que tu imagen brille casi por completo */
+    background-image: linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15)), url('img/pexels-alesiakozik-6770609.jpg');
+    background-size: cover; 
+    background-position: center; 
+    background-repeat: no-repeat;
+    text-align: center;
+    padding: 8rem 5%; /* Aumenté un poco el padding para darle más aire a la imagen */
+}
+
+#inicio h1, #inicio p {
+    color: var(--white); /* Mantenemos las letras en blanco */
+    
+    /* Esta es la magia para el efecto flotante/sobrepuesto:
+       Valores: desplazamiento horizontal, desplazamiento vertical, difuminado, color y opacidad */
+    text-shadow: 2px 4px 10px rgba(0, 0, 0, 0.8); 
+}
+
+/* Opcional: Un ajuste específico para hacer que el título principal resalte aún más */
+#inicio h1 {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+}
+
+#servicios h2, #contacto h2 {
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: 2rem;
+    font-size: 2rem;
+}
+
+/* Grid para Servicios */
+.services-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.service {
+    background-color: var(--white);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.service h3 {
+    color: var(--secondary-color);
+    margin-bottom: 1rem;
+}
+
+/* Flexbox para Formulario y Contacto */
+.contact-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: space-between;
+}
+
+form {
+    flex: 1;
+    min-width: 300px;
+    background-color: var(--white);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+form label {
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+form input, form textarea {
+    width: 100%;
+    padding: 0.8rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid #CBD5E0;
+    border-radius: 4px;
+}
+
+form button {
+    background-color: var(--secondary-color);
+    color: var(--white);
+    padding: 1rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+}
+
+form button:hover {
+    background-color: var(--primary-color);
+}
+
+.contact-info {
+    flex: 1;
+    min-width: 300px;
+    background-color: var(--white);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+footer {
+    background-color: var(--primary-color);
+    color: var(--white);
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: 2rem;
+}
+
+/* Ocultar el checkbox y el icono de hamburguesa en pantallas grandes */
+.menu-checkbox {
+    display: none;
+}
+
+.menu-icon {
+    display: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--white);
+    user-select: none;
+}
+
+/* Aseguramos que el menú desplegable nazca justo debajo del header */
+header {
+    position: relative;
+}
+
+/* Media Queries para Menú Móvil y Responsividad */
+@media (max-width: 768px) {
+    /* 1. Mostramos el icono de hamburguesa */
+    .menu-icon {
+        display: block;
+    }
+
+    /* 2. Formateamos el menú para que sea desplegable (fondo blanco) */
+    .nav-links {
+        display: none; /* Se oculta por defecto */
+        flex-direction: column;
+        width: 100%;
+        background-color: var(--white); /* Fondo blanco que solicitaste */
+        position: absolute;
+        top: 100%; /* Justo debajo del área azul del header */
+        left: 0;
+        padding: 1rem 0;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        z-index: 1000; /* Asegura que el menú flote por encima del contenido */
+    }
+
+    /* 3. Letras en el azul de la página */
+    .nav-links a {
+        color: var(--primary-color);
+        padding: 1rem 5%;
+        display: block;
+        text-align: center;
+    }
+
+    /* Un sutil gris al tocar la opción */
+    .nav-links a:hover {
+        background-color: #F7FAFC;
+        color: var(--secondary-color);
+    }
+
+    /* 4. LA MAGIA: Al tocar el icono (activar el checkbox), mostramos el menú */
+    .menu-checkbox:checked ~ .nav-links {
+        display: flex;
+    }
+    
+    #inicio h1 {
+        font-size: 2rem;
+    }
+}
